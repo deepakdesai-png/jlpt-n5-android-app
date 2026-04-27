@@ -1,93 +1,96 @@
-# deepak.desai-project
+# JLPT N5 Study - Android App
 
+A comprehensive Android application for studying Japanese Language Proficiency Test (JLPT) N5 content. Built with Kotlin and Jetpack Compose using Material Design 3.
 
+## Features
 
-## Getting started
+### Writing Systems
+- **Hiragana** - Learn all 71 hiragana characters organized by rows (vowels, K-row, S-row, etc.) with dakuten and handakuten
+- **Katakana** - Learn all 71 katakana characters with the same organized structure
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Language Skills
+- **Vocabulary** - 166+ essential JLPT N5 words across 12 categories (Greetings, Numbers, Time, People, Places, Food, Verbs, Adjectives, Nature, Body, Transport, Objects, Colors, Directions)
+- **Kanji** - 100 essential kanji characters with on'yomi/kun'yomi readings, meanings, stroke counts, and usage examples
+- **Grammar** - 20 core grammar patterns with explanations and example sentences
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Study Modes
+- **Flashcards** - Interactive flip cards with animated transitions for all categories
+- **Quiz Mode** - Multiple choice quizzes with 10 questions, progress tracking, and score reporting
+- **Progress Tracking** - Track learning progress and quiz accuracy across all categories with DataStore persistence
 
-## Add your files
+## Tech Stack
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- **Language**: Kotlin
+- **UI**: Jetpack Compose with Material Design 3
+- **Architecture**: MVVM (Model-View-ViewModel)
+- **Navigation**: Navigation Compose
+- **State Management**: StateFlow + ViewModel
+- **Local Storage**: DataStore Preferences
+- **Min SDK**: 26 (Android 8.0)
+- **Target SDK**: 34 (Android 14)
+
+## Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/deepak.desai-group/deepak.desai-project.git
-git branch -M main
-git push -uf origin main
+app/src/main/java/com/jlptn5/app/
+├── MainActivity.kt              # App entry point with navigation
+├── data/
+│   ├── model/Models.kt          # Data classes
+│   ├── content/                  # Static JLPT N5 content
+│   │   ├── HiraganaData.kt
+│   │   ├── KatakanaData.kt
+│   │   ├── VocabularyData.kt
+│   │   ├── KanjiData.kt
+│   │   └── GrammarData.kt
+│   └── repository/
+│       └── ProgressRepository.kt # DataStore-backed progress
+├── ui/
+│   ├── theme/                    # Material3 theming
+│   ├── navigation/Navigation.kt # Route definitions
+│   ├── components/               # Reusable composables
+│   └── screens/                  # Screen composables
+│       ├── HomeScreen.kt
+│       ├── KanaScreen.kt
+│       ├── VocabularyScreen.kt
+│       ├── KanjiScreen.kt
+│       ├── GrammarScreen.kt
+│       ├── FlashcardScreen.kt
+│       ├── QuizScreen.kt
+│       └── ProgressScreen.kt
+└── viewmodel/
+    └── StudyViewModel.kt         # Business logic
 ```
 
-## Integrate with your tools
+## Building
 
-* [Set up project integrations](https://gitlab.com/deepak.desai-group/deepak.desai-project/-/settings/integrations)
+### Prerequisites
+- Android Studio Hedgehog (2023.1.1) or later
+- JDK 17
+- Android SDK 34
 
-## Collaborate with your team
+### Build Commands
+```bash
+# Debug build
+./gradlew assembleDebug
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+# Release build
+./gradlew assembleRelease
 
-## Test and Deploy
+# Run lint checks
+./gradlew lint
+```
 
-Use the built-in continuous integration in GitLab.
+## Screenshots
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The app features:
+- A clean home dashboard with category cards and progress indicators
+- Grid-based kana character displays organized by row
+- Vocabulary lists grouped by category with expandable example sentences
+- Kanji detail pages with readings and examples
+- Animated flashcards with flip transitions
+- Interactive multiple-choice quizzes
+- Comprehensive progress tracking across all categories
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is for educational purposes.
